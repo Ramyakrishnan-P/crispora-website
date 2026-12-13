@@ -1,0 +1,455 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+  <title>CRISPORA banana chips</title>
+  <meta name="claude:search" content="A cinematic scroll-controlled landing page for CRISPORA banana chips. Scrolling plays a video of a green banana being peeled, sliced, spiced, fried and turned into crispy chips. Includes flavour cards with 3D packets, a working shopping bag, about and contact sections. Similar to an Apple-style product story site.">
+  <meta name="description" content="CRISPORA banana chips: real bananas, bold Indian flavours, unforgettable crunch. Watch the journey from raw banana to golden crispy chips.">
+  <meta name="theme-color" content="#FFF8E7">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
+
+  <!-- LOADER -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <div class="logo logo--lg" aria-hidden="true">CRISP<span class="logo__chip"></span>RA</div>
+      <div class="loader__count"><span id="loaderPct">0</span><sup>%</sup></div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <p class="loader__hint">Preparing the crunch…</p>
+    </div>
+  </div>
+
+  <!-- CURSOR (desktop) -->
+  <div class="cursor" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- SPICE PARTICLES -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#home" class="logo" aria-label="CRISPORA home">CRISP<span class="logo__chip"></span>RA</a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#home" class="nav__link is-active" data-nav="home">Home</a>
+        <a href="#about" class="nav__link" data-nav="about">Our Story</a>
+        <a href="#products" class="nav__link" data-nav="products">Products</a>
+        <a href="#flavours" class="nav__link" data-nav="flavours">Flavours</a>
+        <a href="#contact" class="nav__link" data-nav="contact">Contact Us</a>
+        <a href="#products" class="btn btn--primary btn--sm nav__cta-mobile">Shop Now</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="bag" id="bagBtn" aria-label="Open shopping bag" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="bag__count" id="bagCount">0</span>
+        </button>
+        <a href="#products" class="btn btn--primary btn--sm magnetic header__shop">Shop Now</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO -->
+    <section class="hero" id="home">
+      <div class="hero__copy">
+        <p class="eyebrow" data-hero>Banana chips, reimagined</p>
+        <h1 class="hero__title" aria-label="From raw to irresistible.">
+          <span class="line"><span>FROM RAW TO</span></span>
+          <span class="line"><span>IRRESISTIBLE.</span></span>
+        </h1>
+        <p class="hero__sub" data-hero><em>Real Bananas.</em> Bold Flavours.<br>Unforgettable Crunch.</p>
+        <div class="hero__cta" data-hero>
+          <a href="#flavours" class="btn btn--primary magnetic">Explore Flavours</a>
+          <a href="#products" class="btn btn--ghost magnetic">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="hero__visual" id="heroVisual">
+        <video id="heroVideo" class="feather" muted playsinline preload="auto" disablepictureinpicture
+               poster="assets/images/poster.jpg" aria-label="A fresh green banana, the start of every CRISPORA chip"></video>
+      </div>
+
+      <a href="#story" class="scroll-ind" aria-label="Scroll down to the story">
+        <span class="scroll-ind__mouse"><i></i></span>
+        <span class="scroll-ind__text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- 2. SCROLL-CONTROLLED VIDEO STORY -->
+    <section class="story" id="story" aria-label="From raw banana to crispy chips">
+      <div class="story__video">
+        <video id="scrubVideo" class="feather" muted playsinline preload="auto" disablepictureinpicture
+               poster="assets/images/poster.jpg" tabindex="-1"></video>
+      </div>
+
+      <div class="story__scenes">
+        <article class="scene scene--left" data-start="0" data-end="0.12">
+          <span class="scene__num">01</span>
+          <h2 class="scene__title">Naturally Fresh.</h2>
+          <p class="scene__text">Every great crunch begins with carefully selected bananas.</p>
+        </article>
+        <article class="scene scene--right" data-start="0.12" data-end="0.24">
+          <span class="scene__num">02</span>
+          <h2 class="scene__title">Pure Inside.</h2>
+          <p class="scene__text">Freshly peeled to preserve natural goodness.</p>
+        </article>
+        <article class="scene scene--left" data-start="0.24" data-end="0.40">
+          <span class="scene__num">03</span>
+          <h2 class="scene__title">Perfectly Sliced.</h2>
+          <p class="scene__text">Thin, precise slices for an irresistible crunch.</p>
+        </article>
+        <article class="scene scene--right" data-start="0.40" data-end="0.64">
+          <span class="scene__num">04</span>
+          <h2 class="scene__title">Flavour Unleashed.</h2>
+          <p class="scene__text">A bold blend of traditional Indian spices.</p>
+        </article>
+        <article class="scene scene--left" data-start="0.64" data-end="0.84">
+          <span class="scene__num">05</span>
+          <h2 class="scene__title">Golden Perfection.</h2>
+          <p class="scene__text">Fried to a beautifully crispy finish.</p>
+        </article>
+        <article class="scene scene--right scene--final" data-start="0.84" data-end="1">
+          <span class="scene__num">06</span>
+          <h2 class="scene__title">Crunch. Love. Repeat.</h2>
+          <p class="scene__text">Your favourite snack is ready.</p>
+          <a href="#flavours" class="btn btn--primary btn--lg magnetic">Order Now</a>
+        </article>
+      </div>
+
+      <div class="hud" aria-hidden="true">
+        <span class="hud__count"><b id="hudNum">01</b> / 06</span>
+        <span class="hud__bar"><i id="hudBar"></i></span>
+        <span class="hud__label" id="hudLabel">Fresh</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Real Bananas</span><i></i><span>Bold Flavours</span><i></i><span>Unforgettable Crunch</span><i></i>
+        <span>Real Bananas</span><i></i><span>Bold Flavours</span><i></i><span>Unforgettable Crunch</span><i></i>
+        <span>Real Bananas</span><i></i><span>Bold Flavours</span><i></i><span>Unforgettable Crunch</span><i></i>
+        <span>Real Bananas</span><i></i><span>Bold Flavours</span><i></i><span>Unforgettable Crunch</span><i></i>
+      </div>
+    </div>
+
+    <!-- 5. PRODUCTS -->
+    <section class="products section" id="products">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow eyebrow--green">The range</p>
+          <h2 class="section__title">Pick your <em>perfect</em> crunch.</h2>
+          <p class="section__lead">Four signature flavours, each fried fresh and sealed for maximum crispness.</p>
+        </header>
+
+        <div class="grid" id="flavours">
+
+          <article class="card" data-id="classic" data-name="Classic Salted" data-price="149" data-reveal>
+            <div class="card__stage">
+              <div class="float">
+                <div class="pack pack--classic">
+                  <span class="pack__edge e1"></span><span class="pack__edge e2"></span>
+                  <div class="pack__body">
+                    <span class="crimp crimp--t"></span>
+                    <div class="pack__label">
+                      <span class="pack__brand">CRISPORA</span>
+                      <span class="pack__flav">Classic<br>Salted</span>
+                      <span class="pack__chips"><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="pack__meta">Real banana chips · 150 g</span>
+                    </div>
+                    <span class="crimp crimp--b"></span>
+                    <span class="pack__sheen"></span>
+                  </div>
+                </div>
+                <span class="pack__shadow"></span>
+              </div>
+            </div>
+            <div class="card__info">
+              <h3>Classic Salted</h3>
+              <p>Sea salt, golden crunch. The timeless Kerala-style original.</p>
+              <div class="card__buy"><strong class="price">₹149</strong><button class="btn btn--dark btn--sm add" type="button">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="card" data-id="masala" data-name="Spicy Masala" data-price="169" data-reveal>
+            <div class="card__stage">
+              <div class="float">
+                <div class="pack pack--masala">
+                  <span class="pack__edge e1"></span><span class="pack__edge e2"></span>
+                  <div class="pack__body">
+                    <span class="crimp crimp--t"></span>
+                    <div class="pack__label">
+                      <span class="pack__brand">CRISPORA</span>
+                      <span class="pack__flav">Spicy<br>Masala</span>
+                      <span class="pack__chips"><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="pack__meta">Real banana chips · 150 g</span>
+                    </div>
+                    <span class="crimp crimp--b"></span>
+                    <span class="pack__sheen"></span>
+                  </div>
+                </div>
+                <span class="pack__shadow"></span>
+              </div>
+            </div>
+            <div class="card__info">
+              <h3>Spicy Masala</h3>
+              <p>Our hero blend of traditional Indian spices, bold and warming.</p>
+              <div class="card__buy"><strong class="price">₹169</strong><button class="btn btn--dark btn--sm add" type="button">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="card" data-id="pepper" data-name="Black Pepper" data-price="159" data-reveal>
+            <div class="card__stage">
+              <div class="float">
+                <div class="pack pack--pepper">
+                  <span class="pack__edge e1"></span><span class="pack__edge e2"></span>
+                  <div class="pack__body">
+                    <span class="crimp crimp--t"></span>
+                    <div class="pack__label">
+                      <span class="pack__brand">CRISPORA</span>
+                      <span class="pack__flav">Black<br>Pepper</span>
+                      <span class="pack__chips"><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="pack__meta">Real banana chips · 150 g</span>
+                    </div>
+                    <span class="crimp crimp--b"></span>
+                    <span class="pack__sheen"></span>
+                  </div>
+                </div>
+                <span class="pack__shadow"></span>
+              </div>
+            </div>
+            <div class="card__info">
+              <h3>Black Pepper</h3>
+              <p>Freshly cracked pepper with a slow, smoky kick.</p>
+              <div class="card__buy"><strong class="price">₹159</strong><button class="btn btn--dark btn--sm add" type="button">Add to Cart</button></div>
+            </div>
+          </article>
+
+          <article class="card" data-id="peri" data-name="Peri Peri" data-price="179" data-reveal>
+            <div class="card__stage">
+              <div class="float">
+                <div class="pack pack--peri">
+                  <span class="pack__edge e1"></span><span class="pack__edge e2"></span>
+                  <div class="pack__body">
+                    <span class="crimp crimp--t"></span>
+                    <div class="pack__label">
+                      <span class="pack__brand">CRISPORA</span>
+                      <span class="pack__flav">Peri<br>Peri</span>
+                      <span class="pack__chips"><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="pack__meta">Real banana chips · 150 g</span>
+                    </div>
+                    <span class="crimp crimp--b"></span>
+                    <span class="pack__sheen"></span>
+                  </div>
+                </div>
+                <span class="pack__shadow"></span>
+              </div>
+            </div>
+            <div class="card__info">
+              <h3>Peri Peri</h3>
+              <p>Fiery, tangy and unapologetically addictive.</p>
+              <div class="card__buy"><strong class="price">₹179</strong><button class="btn btn--dark btn--sm add" type="button">Add to Cart</button></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE US -->
+    <section class="why section" id="why">
+      <div class="container">
+        <header class="section__head section__head--light" data-reveal>
+          <p class="eyebrow">Why CRISPORA</p>
+          <h2 class="section__title">Made the <em>honest</em> way.</h2>
+        </header>
+
+        <div class="why__grid">
+          <article class="why__item" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path pathLength="1" d="M12 38c6 14 26 18 40 6 4-4 6-10 6-16-8 12-26 14-34 4"/>
+              <path pathLength="1" d="M12 38c-2-6-1-12 2-16"/>
+              <path pathLength="1" d="M40 12c6 0 12 4 12 12-8 0-12-4-12-12Z"/>
+              <path pathLength="1" d="M44 20l6 6"/>
+            </svg>
+            <h3>Carefully Selected Bananas</h3>
+            <p>Only firm, raw bananas make the cut for the perfect slice.</p>
+          </article>
+          <article class="why__item" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path pathLength="1" d="M18 30c0-8 6-14 14-14s14 6 14 14c0 14-8 22-14 22S18 44 18 30Z"/>
+              <path pathLength="1" d="M32 16c0-4 2-8 6-10"/>
+              <path pathLength="1" d="M26 28c0 8 3 14 6 18"/>
+            </svg>
+            <h3>Traditional Indian Flavours</h3>
+            <p>Spice blends inspired by recipes that have stood the test of time.</p>
+          </article>
+          <article class="why__item" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path pathLength="1" d="M32 8l5 11 12-4-4 12 11 5-11 5 4 12-12-4-5 11-5-11-12 4 4-12-11-5 11-5-4-12 12 4 5-11Z"/>
+              <circle pathLength="1" cx="32" cy="32" r="7"/>
+            </svg>
+            <h3>Perfectly Crispy</h3>
+            <p>Thin slices, hot oil and patient frying for a clean, loud crunch.</p>
+          </article>
+          <article class="why__item" data-reveal>
+            <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path pathLength="1" d="M32 54S8 40 8 24a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 16-24 30-24 30Z"/>
+              <path pathLength="1" d="M20 24c0-3 2-6 6-6"/>
+            </svg>
+            <h3>Made with Care</h3>
+            <p>Small batches, sealed fresh and packed with a lot of love.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <div class="about__media" id="aboutMedia">
+          <div class="about__frame">
+            <img src="assets/images/about.jpg" alt="A bowl heaped with golden, crispy CRISPORA banana chips" id="aboutImg" loading="lazy" width="820" height="640">
+          </div>
+          <span class="about__badge"><b>100%</b> real<br>bananas</span>
+        </div>
+
+        <div class="about__copy">
+          <p class="eyebrow eyebrow--green" data-reveal>Our story</p>
+          <h2 class="section__title about__title" id="aboutTitle">
+            <span class="line"><span>Rooted in Tradition.</span></span>
+            <span class="line"><span><em>Made for Today.</em></span></span>
+          </h2>
+          <p data-reveal>Banana chips have been a part of Indian kitchens for generations, sliced thin, fried golden and shared around the table. CRISPORA takes that familiar comfort and gives it a modern, bolder voice.</p>
+          <p data-reveal>We start with real bananas, season them with spice blends rooted in tradition, and fry every batch until it snaps. No shortcuts. Just the crunch you remember, made for the way you snack today.</p>
+          <ul class="about__list" data-reveal>
+            <li>Real bananas, sliced thin</li>
+            <li>Traditional Indian spice blends</li>
+            <li>Fried fresh, sealed for crunch</li>
+          </ul>
+          <a href="#products" class="btn btn--primary magnetic" data-reveal>Taste the Tradition</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__intro" data-reveal>
+          <p class="eyebrow">Contact us</p>
+          <h2 class="section__title">Say <em>hello.</em></h2>
+          <p class="section__lead">Questions, bulk orders or just a craving to share? Drop us a line and we'll get back within a day.</p>
+          <ul class="contact__details">
+            <li><span>Email</span> hello@crispora.example</li>
+            <li><span>Phone</span> +91 00000 00000</li>
+            <li><span>Hours</span> Mon–Sat, 9 AM – 6 PM IST</li>
+          </ul>
+        </div>
+
+        <form class="form" id="contactForm" novalidate data-reveal>
+          <div class="field">
+            <label for="cName">Name</label>
+            <input id="cName" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            <small class="err" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <small class="err" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" rows="5" placeholder="How can we help?" required></textarea>
+            <small class="err" aria-live="polite"></small>
+          </div>
+          <button type="submit" class="btn btn--primary magnetic">Submit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="logo logo--lg" aria-label="CRISPORA home">CRISP<span class="logo__chip"></span>RA</a>
+        <p>Real Bananas. Bold Flavours.<br>Unforgettable Crunch.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1Z"/></svg>
+          </a>
+          <a href="https://wa.me/910000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21Z"/><path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-.8.7c-.8-.3-1.9-1.4-2.2-2.2l.7-.8-1-2L9 9Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer__links" aria-label="Quick links">
+        <h4>Quick links</h4>
+        <a href="#home">Home</a>
+        <a href="#about">Our Story</a>
+        <a href="#products">Products</a>
+        <a href="#flavours">Flavours</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="footer__news">
+        <h4>Join the crunch club</h4>
+        <p>New flavours and offers, straight to your inbox.</p>
+        <form class="news" id="newsForm" novalidate>
+          <input type="email" name="email" placeholder="Your email" aria-label="Email for newsletter" required>
+          <button type="submit" class="btn btn--primary btn--sm">Subscribe</button>
+        </form>
+        <small class="err err--footer" id="newsErr" aria-live="polite"></small>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> CRISPORA. All rights reserved.</span>
+      <span>Crafted with real bananas &amp; a lot of crunch.</span>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true">
+    <div class="cart__head">
+      <h3>Your Bag</h3>
+      <button class="cart__close" id="cartClose" aria-label="Close bag">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="cart__list" id="cartList"></ul>
+    <div class="cart__empty" id="cartEmpty">
+      <p>Your bag is empty.</p>
+      <a href="#flavours" class="btn btn--primary btn--sm" id="cartShop">Browse Flavours</a>
+    </div>
+    <div class="cart__foot" id="cartFoot">
+      <div class="cart__sum"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+      <button class="btn btn--primary btn--block" id="checkout" type="button">Checkout</button>
+      <button class="cart__clear" id="cartClear" type="button">Clear bag</button>
+    </div>
+  </aside>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <noscript><style>.loader{display:none}</style></noscript>
+
+  <!-- Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+
+</body></html>
